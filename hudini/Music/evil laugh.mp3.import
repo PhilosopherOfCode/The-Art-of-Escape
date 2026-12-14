@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://hklxgwgn5d5n"
+path="res://.godot/imported/evil laugh.mp3-cf9c0d3d2ff97651983bc25390b79a47.mp3str"
+
+[deps]
+
+source_file="res://Music/evil laugh.mp3"
+dest_files=["res://.godot/imported/evil laugh.mp3-cf9c0d3d2ff97651983bc25390b79a47.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

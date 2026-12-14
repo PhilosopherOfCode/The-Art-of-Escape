@@ -1,0 +1,516 @@
+[gd_scene format=3 uid="uid://65hlas773awx"]
+
+[ext_resource type="Script" uid="uid://2sbikm766doq" path="res://Scenes/Levels/level_1.gd" id="1_iixi8"]
+[ext_resource type="Texture2D" uid="uid://0gmxdencp8lp" path="res://Art/SPrinterLLL.png" id="2_7r2dd"]
+[ext_resource type="Texture2D" uid="uid://deo6j0x74bpr4" path="res://Art/BGL1U.png" id="2_jv26f"]
+[ext_resource type="Texture2D" uid="uid://cobmncyosdf40" path="res://Art/SPrinterW-export.png" id="3_afv7b"]
+[ext_resource type="Script" uid="uid://bjpu0tsih1kdi" path="res://Scenes/Levels/marker_manager.gd" id="3_cyadu"]
+[ext_resource type="Texture2D" uid="uid://40gn7j2tmdsg" path="res://Art/bock.png" id="3_xgxfi"]
+[ext_resource type="PackedScene" uid="uid://480rtxi4y5uc" path="res://Scenes/marker.tscn" id="4_xgxfi"]
+[ext_resource type="PackedScene" uid="uid://ca5tf8slpeqfs" path="res://Scenes/sprinter.tscn" id="5_cyadu"]
+[ext_resource type="AudioStream" uid="uid://bh4e6e5galaev" path="res://Music/placing.mp3" id="7_5f3p6"]
+[ext_resource type="AudioStream" uid="uid://b14va1lo8g50n" path="res://Music/sprinter-theme.mp3" id="8_jv26f"]
+[ext_resource type="AudioStream" uid="uid://d3qt0w7nt12fr" path="res://Music/sprinterL.mp3" id="10_u5ghp"]
+[ext_resource type="AudioStream" uid="uid://hklxgwgn5d5n" path="res://Music/evil laugh.mp3" id="11_hwvp3"]
+
+[sub_resource type="Animation" id="Animation_afv7b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Wfade:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_7r2dd"]
+resource_name = "fo"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0009999999, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_k2mw1"]
+resource_name = "wfade"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Wfade:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k2mw1"]
+_data = {
+&"RESET": SubResource("Animation_afv7b"),
+&"fo": SubResource("Animation_7r2dd"),
+&"wfade": SubResource("Animation_k2mw1")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e5r06"]
+size = Vector2(24.97876, 1290)
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_5f3p6"]
+vertices = PackedVector2Array(678, 1234, 41.046875, 1234, 44.953125, 189.89844, 678, 185.09375)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(32, 177, 691, 172, 691, 1247, 28, 1247)])
+source_geometry_mode = 1
+agent_radius = 13.0
+
+[node name="Level1" type="Node2D" unique_id=1506225361]
+script = ExtResource("1_iixi8")
+
+[node name="Wfade" type="ColorRect" parent="." unique_id=1813492858]
+offset_right = 1334.0
+offset_bottom = 1573.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2104632668]
+libraries/ = SubResource("AnimationLibrary_k2mw1")
+
+[node name="Timer" type="Timer" parent="." unique_id=2069367111]
+wait_time = 1.2
+
+[node name="LB" type="Button" parent="." unique_id=278199486]
+modulate = Color(1, 1, 1, 0)
+offset_left = 308.0
+offset_top = 1133.0
+offset_right = 429.0
+offset_bottom = 1235.0
+disabled = true
+
+[node name="WB" type="Button" parent="." unique_id=408199169]
+offset_left = 275.0
+offset_top = 1006.0
+offset_right = 446.0
+offset_bottom = 1115.0
+disabled = true
+
+[node name="Fade" type="Sprite2D" parent="." unique_id=1263024159]
+position = Vector2(360, 638)
+texture = ExtResource("2_7r2dd")
+
+[node name="Fade2" type="Sprite2D" parent="." unique_id=893506162]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(360, 638)
+texture = ExtResource("3_afv7b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1072159]
+position = Vector2(0, -1)
+texture = ExtResource("2_jv26f")
+centered = false
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1193824615]
+position = Vector2(361.00006, 82.00001)
+rotation = 0.80285144
+scale = Vector2(0.825, 0.825)
+texture = ExtResource("3_xgxfi")
+
+[node name="Label" type="Label" parent="." unique_id=1604926911]
+offset_left = 428.0
+offset_top = 103.0
+offset_right = 474.0
+offset_bottom = 132.0
+
+[node name="Barrier" type="StaticBody2D" parent="." unique_id=1588038401 groups=["Obstacles"]]
+position = Vector2(-1, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier" unique_id=1269425679]
+position = Vector2(14, 637)
+shape = SubResource("RectangleShape2D_e5r06")
+
+[node name="Barrier2" type="StaticBody2D" parent="." unique_id=1033948921 groups=["Obstacles"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier2" unique_id=746695638]
+position = Vector2(707, 637)
+shape = SubResource("RectangleShape2D_e5r06")
+
+[node name="Barrier3" type="StaticBody2D" parent="." unique_id=968887769 groups=["Obstacles"]]
+position = Vector2(-110, 61)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier3" unique_id=1037302276]
+position = Vector2(513, 95.000015)
+rotation = 1.5719078
+shape = SubResource("RectangleShape2D_e5r06")
+
+[node name="Barrier4" type="StaticBody2D" parent="." unique_id=907987708 groups=["Obstacles"]]
+position = Vector2(-185, 1167)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Barrier4" unique_id=993025211]
+position = Vector2(513, 95.000015)
+rotation = 1.5719078
+shape = SubResource("RectangleShape2D_e5r06")
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1960120569]
+navigation_polygon = SubResource("NavigationPolygon_5f3p6")
+
+[node name="MarkerManager" type="Node2D" parent="." unique_id=1841903754]
+script = ExtResource("3_cyadu")
+
+[node name="Marker9" parent="MarkerManager" unique_id=331666329 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(560, 306)
+
+[node name="Marker10" parent="MarkerManager" unique_id=319813882 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(636, 305)
+
+[node name="Marker11" parent="MarkerManager" unique_id=1235555148 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(81, 303)
+
+[node name="Marker12" parent="MarkerManager" unique_id=1532292959 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(481, 306)
+
+[node name="Marker13" parent="MarkerManager" unique_id=88677315 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(318, 306)
+
+[node name="Marker14" parent="MarkerManager" unique_id=1818093163 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(399, 306)
+
+[node name="Marker15" parent="MarkerManager" unique_id=413147368 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(236, 303)
+
+[node name="Marker16" parent="MarkerManager" unique_id=359477040 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(159, 304)
+
+[node name="Marker17" parent="MarkerManager" unique_id=901046020 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(562, 383)
+
+[node name="Marker18" parent="MarkerManager" unique_id=281965982 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(638, 382)
+
+[node name="Marker19" parent="MarkerManager" unique_id=748194757 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(83, 380)
+
+[node name="Marker20" parent="MarkerManager" unique_id=1953692505 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(483, 383)
+
+[node name="Marker21" parent="MarkerManager" unique_id=1813087901 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(320, 383)
+
+[node name="Marker22" parent="MarkerManager" unique_id=208203425 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(401, 383)
+
+[node name="Marker23" parent="MarkerManager" unique_id=1281209110 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(238, 380)
+
+[node name="Marker24" parent="MarkerManager" unique_id=1691641013 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(161, 381)
+
+[node name="Marker25" parent="MarkerManager" unique_id=672726851 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(562, 469)
+
+[node name="Marker26" parent="MarkerManager" unique_id=1321431404 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(638, 468)
+
+[node name="Marker27" parent="MarkerManager" unique_id=723026407 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(83, 466)
+
+[node name="Marker28" parent="MarkerManager" unique_id=1204935921 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(483, 469)
+
+[node name="Marker29" parent="MarkerManager" unique_id=631115328 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(320, 469)
+
+[node name="Marker30" parent="MarkerManager" unique_id=1897754260 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(401, 469)
+
+[node name="Marker31" parent="MarkerManager" unique_id=161098577 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(238, 466)
+
+[node name="Marker32" parent="MarkerManager" unique_id=316859157 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(161, 467)
+
+[node name="Marker33" parent="MarkerManager" unique_id=1408680111 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(563, 552)
+
+[node name="Marker34" parent="MarkerManager" unique_id=356189141 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(639, 551)
+
+[node name="Marker35" parent="MarkerManager" unique_id=1230143371 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(84, 549)
+
+[node name="Marker36" parent="MarkerManager" unique_id=418614526 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(484, 552)
+
+[node name="Marker37" parent="MarkerManager" unique_id=1436285024 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(321, 552)
+
+[node name="Marker38" parent="MarkerManager" unique_id=66642547 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(402, 552)
+
+[node name="Marker39" parent="MarkerManager" unique_id=961038520 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(239, 549)
+
+[node name="Marker40" parent="MarkerManager" unique_id=1141253487 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(162, 550)
+
+[node name="Marker41" parent="MarkerManager" unique_id=1830035492 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(565, 637)
+
+[node name="Marker42" parent="MarkerManager" unique_id=350947149 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(641, 636)
+
+[node name="Marker43" parent="MarkerManager" unique_id=1506175157 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(86, 634)
+
+[node name="Marker44" parent="MarkerManager" unique_id=2096108941 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(486, 637)
+
+[node name="Marker45" parent="MarkerManager" unique_id=1011094648 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(323, 637)
+
+[node name="Marker46" parent="MarkerManager" unique_id=2072796833 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(404, 637)
+
+[node name="Marker47" parent="MarkerManager" unique_id=1820297003 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(241, 634)
+
+[node name="Marker48" parent="MarkerManager" unique_id=1312733227 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(164, 635)
+
+[node name="Marker49" parent="MarkerManager" unique_id=135593063 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(571, 716)
+
+[node name="Marker50" parent="MarkerManager" unique_id=1957250824 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(647, 715)
+
+[node name="Marker51" parent="MarkerManager" unique_id=492226132 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(92, 713)
+
+[node name="Marker52" parent="MarkerManager" unique_id=78762445 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(492, 716)
+
+[node name="Marker53" parent="MarkerManager" unique_id=734808753 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(329, 716)
+
+[node name="Marker54" parent="MarkerManager" unique_id=428296197 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(410, 716)
+
+[node name="Marker55" parent="MarkerManager" unique_id=1302562157 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(247, 713)
+
+[node name="Marker56" parent="MarkerManager" unique_id=772655380 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(170, 714)
+
+[node name="Marker57" parent="MarkerManager" unique_id=1835975650 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(566, 804)
+
+[node name="Marker58" parent="MarkerManager" unique_id=2139828297 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(642, 803)
+
+[node name="Marker59" parent="MarkerManager" unique_id=2070316135 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(87, 801)
+
+[node name="Marker60" parent="MarkerManager" unique_id=2018336773 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(487, 804)
+
+[node name="Marker61" parent="MarkerManager" unique_id=2111884448 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(324, 804)
+
+[node name="Marker62" parent="MarkerManager" unique_id=1704974419 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(405, 804)
+
+[node name="Marker63" parent="MarkerManager" unique_id=1441662562 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(242, 801)
+
+[node name="Marker64" parent="MarkerManager" unique_id=1101604266 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(165, 802)
+
+[node name="Marker65" parent="MarkerManager" unique_id=1055475197 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(569, 884)
+
+[node name="Marker66" parent="MarkerManager" unique_id=1620850705 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(645, 883)
+
+[node name="Marker67" parent="MarkerManager" unique_id=1908988196 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(90, 881)
+
+[node name="Marker68" parent="MarkerManager" unique_id=1215390225 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(490, 884)
+
+[node name="Marker69" parent="MarkerManager" unique_id=6119761 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(327, 884)
+
+[node name="Marker70" parent="MarkerManager" unique_id=2119608132 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(408, 884)
+
+[node name="Marker71" parent="MarkerManager" unique_id=768812666 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(245, 881)
+
+[node name="Marker72" parent="MarkerManager" unique_id=1956791010 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(168, 882)
+
+[node name="Marker73" parent="MarkerManager" unique_id=1805234588 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(569, 964)
+
+[node name="Marker74" parent="MarkerManager" unique_id=932542987 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(645, 963)
+
+[node name="Marker75" parent="MarkerManager" unique_id=1694767644 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(90, 961)
+
+[node name="Marker76" parent="MarkerManager" unique_id=1757549810 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(490, 964)
+
+[node name="Marker77" parent="MarkerManager" unique_id=517062727 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(327, 964)
+
+[node name="Marker78" parent="MarkerManager" unique_id=2014428011 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(408, 964)
+
+[node name="Marker79" parent="MarkerManager" unique_id=2082273148 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(245, 961)
+
+[node name="Marker80" parent="MarkerManager" unique_id=1399601798 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(168, 962)
+
+[node name="Marker81" parent="MarkerManager" unique_id=369238570 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(567, 1047)
+
+[node name="Marker82" parent="MarkerManager" unique_id=605926648 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(643, 1046)
+
+[node name="Marker83" parent="MarkerManager" unique_id=1614773599 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(88, 1044)
+
+[node name="Marker84" parent="MarkerManager" unique_id=851209107 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(488, 1047)
+
+[node name="Marker85" parent="MarkerManager" unique_id=742558517 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(325, 1047)
+
+[node name="Marker86" parent="MarkerManager" unique_id=2007715513 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(406, 1047)
+
+[node name="Marker87" parent="MarkerManager" unique_id=950593127 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(243, 1044)
+
+[node name="Marker88" parent="MarkerManager" unique_id=1575966827 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(166, 1045)
+
+[node name="Marker89" parent="MarkerManager" unique_id=55936564 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(566, 1122)
+
+[node name="Marker90" parent="MarkerManager" unique_id=76249124 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(642, 1121)
+
+[node name="Marker91" parent="MarkerManager" unique_id=634731333 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(87, 1119)
+
+[node name="Marker92" parent="MarkerManager" unique_id=754905272 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(487, 1122)
+
+[node name="Marker93" parent="MarkerManager" unique_id=764899685 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(324, 1122)
+
+[node name="Marker94" parent="MarkerManager" unique_id=114239922 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(405, 1122)
+
+[node name="Marker95" parent="MarkerManager" unique_id=431307078 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(242, 1119)
+
+[node name="Marker96" parent="MarkerManager" unique_id=1292963528 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(165, 1120)
+
+[node name="Marker97" parent="MarkerManager" unique_id=965032672 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(570, 1193)
+
+[node name="Marker98" parent="MarkerManager" unique_id=1181336089 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(646, 1192)
+
+[node name="Marker99" parent="MarkerManager" unique_id=568433364 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(91, 1190)
+
+[node name="Marker100" parent="MarkerManager" unique_id=235865206 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(491, 1193)
+
+[node name="Marker101" parent="MarkerManager" unique_id=726244099 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(328, 1193)
+
+[node name="Marker102" parent="MarkerManager" unique_id=559868139 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(409, 1193)
+
+[node name="Marker103" parent="MarkerManager" unique_id=1169620828 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(246, 1190)
+
+[node name="Marker104" parent="MarkerManager" unique_id=385533472 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(169, 1191)
+
+[node name="Marker7" parent="MarkerManager" unique_id=662974271 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(566, 228)
+
+[node name="Marker8" parent="MarkerManager" unique_id=881203149 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(642, 227)
+
+[node name="Marker" parent="MarkerManager" unique_id=1484765446 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(87, 225)
+
+[node name="Marker3" parent="MarkerManager" unique_id=2118094945 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(487, 228)
+
+[node name="Marker4" parent="MarkerManager" unique_id=2016881841 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(324, 228)
+
+[node name="Marker6" parent="MarkerManager" unique_id=492277958 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(405, 228)
+
+[node name="Marker5" parent="MarkerManager" unique_id=1783117343 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(242, 225)
+
+[node name="Marker2" parent="MarkerManager" unique_id=1887311050 groups=["Markers"] instance=ExtResource("4_xgxfi")]
+position = Vector2(165, 226)
+
+[node name="Sprinter" parent="." unique_id=2095405267 instance=ExtResource("5_cyadu")]
+position = Vector2(384, 715)
+scale = Vector2(0.4, 0.4)
+
+[node name="Placer" type="AudioStreamPlayer2D" parent="." unique_id=1585405860]
+stream = ExtResource("7_5f3p6")
+volume_db = 5.012
+
+[node name="Theme" type="AudioStreamPlayer2D" parent="." unique_id=1661487727]
+stream = ExtResource("8_jv26f")
+autoplay = true
+
+[node name="Scream" type="AudioStreamPlayer2D" parent="." unique_id=669402225]
+stream = ExtResource("10_u5ghp")
+volume_db = 2.506
+
+[node name="Laugh" type="AudioStreamPlayer2D" parent="." unique_id=55857371]
+stream = ExtResource("11_hwvp3")
+volume_db = 4.052
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1298353367]
+offset_right = 958.0
+offset_bottom = 1397.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
